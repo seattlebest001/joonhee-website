@@ -1,0 +1,202 @@
+{
+  "routes": [
+    {
+      "route": "/robots.txt",
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "serve": "/robots.txt"
+    },
+    {
+      "route": "/sitemap.xml",
+      "headers": {
+        "content-type": "application/xml; charset=utf-8"
+      },
+      "serve": "/sitemap.xml"
+    },
+    {
+      "route": "/",
+      "serve": "/index.html"
+    },
+    {
+      "route": "/*.js",
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable",
+        "content-type": "application/javascript; charset=utf-8",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "X-XSS-Protection": "1; mode=block"
+      }
+    },
+    {
+      "route": "/assets/*.js",
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable",
+        "content-type": "application/javascript; charset=utf-8",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "X-XSS-Protection": "1; mode=block"
+      }
+    },
+    {
+      "route": "/assets/*.css",
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable",
+        "content-type": "text/css; charset=utf-8",
+        "X-Content-Type-Options": "nosniff"
+      }
+    },
+    {
+      "route": "/*.css",
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable",
+        "content-type": "text/css; charset=utf-8",
+        "X-Content-Type-Options": "nosniff"
+      }
+    },
+    {
+      "route": "/*.webp",
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable",
+        "content-type": "image/webp",
+        "X-Content-Type-Options": "nosniff"
+      }
+    },
+    {
+      "route": "/assets/*.webp",
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable",
+        "content-type": "image/webp",
+        "X-Content-Type-Options": "nosniff"
+      }
+    },
+    {
+      "route": "/*.png",
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable",
+        "content-type": "image/png",
+        "X-Content-Type-Options": "nosniff"
+      }
+    },
+    {
+      "route": "/assets/*.png",
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable",
+        "content-type": "image/png",
+        "X-Content-Type-Options": "nosniff"
+      }
+    },
+    {
+      "route": "/*.jpg",
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable",
+        "content-type": "image/jpeg",
+        "X-Content-Type-Options": "nosniff"
+      }
+    },
+    {
+      "route": "/assets/*.jpg",
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable",
+        "content-type": "image/jpeg",
+        "X-Content-Type-Options": "nosniff"
+      }
+    },
+    {
+      "route": "/*.jpeg",
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable",
+        "content-type": "image/jpeg",
+        "X-Content-Type-Options": "nosniff"
+      }
+    },
+    {
+      "route": "/assets/*.jpeg",
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable",
+        "content-type": "image/jpeg",
+        "X-Content-Type-Options": "nosniff"
+      }
+    },
+    {
+      "route": "/services/*",
+      "serve": "/index.html",
+      "statusCode": 200
+    },
+    {
+      "route": "/*",
+      "conditions": {
+        "hosts": ["joonheeahana.com"]
+      },
+      "statusCode": 301,
+      "redirect": "https://www.joonheeahana.com{pathname}",
+      "headers": {
+        "X-Canonical-URL": "https://www.joonheeahana.com{pathname}"
+      }
+    }
+  ],
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "statusCode": 200,
+    "exclude": [
+      "/robots.txt",
+      "/sitemap.xml",
+      "/*.js",
+      "/assets/*.js",
+      "/*.css",
+      "/assets/*.css",
+      "/*.webp",
+      "/assets/*.webp",
+      "/*.png",
+      "/assets/*.png",
+      "/*.jpg",
+      "/assets/*.jpg",
+      "/*.jpeg",
+      "/assets/*.jpeg",
+      "/*.svg",
+      "/assets/*.svg",
+      "/*.tsx",
+      "/assets/*.tsx",
+      "/*.mjs",
+      "/static/js/*",
+      "/static/css/*",
+      "/static/images/*",
+      "/build/*.js",
+      "/build/*.css",
+      "/build/assets/images/*"
+    ]
+  },
+  "platform": {
+    "apiRuntime": "node:18"
+  },
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "X-XSS-Protection": "1; mode=block",
+    "cache-control": "no-cache",
+    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdn.emailjs.com https://*.google.com https://*.gstatic.com https://*.ampproject.org https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google.com https://*.gstatic.com https://*.ampproject.org https://*.google-analytics.com https://*.googletagmanager.com; img-src 'self' data: blob: https://*.google.com https://*.gstatic.com https://*.ampproject.org https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' https://*.google.com https://*.gstatic.com https://*.ampproject.org; frame-src 'self' https://*.google.com https://*.gstatic.com https://*.ampproject.org; style-src 'self' 'unsafe-inline' https://*.google.com https://*.gstatic.com https://*.ampproject.org; worker-src 'self' blob:; child-src 'self' blob:; object-src 'none';",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
+  },
+  "forceHttps": true,
+  "customHostNames": ["www.joonheeahana.com", "joonheeahana.com"],
+  "responseOverrides": {
+    "400": {
+      "rewrite": "/index.html",
+      "statusCode": 200
+    },
+    "401": {
+      "rewrite": "/index.html",
+      "statusCode": 200
+    },
+    "403": {
+      "rewrite": "/index.html",
+      "statusCode": 200
+    },
+    "404": {
+      "rewrite": "/index.html",
+      "statusCode": 200
+    }
+  } 
+}

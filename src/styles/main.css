@@ -1,0 +1,126 @@
+/* Base styles for sections */
+.section-container {
+  @apply py-32 relative overflow-hidden;
+}
+
+.section-bg-white {
+  @apply bg-white;
+}
+
+.section-bg-gradient {
+  @apply bg-gradient-to-b from-gray-50 to-white;
+}
+
+.section-bg-pattern {
+  @apply absolute inset-0;
+}
+
+
+.section-content {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.section-header {
+  @apply text-center max-w-3xl mx-auto mb-16;
+}
+
+.section-title {
+  @apply text-5xl font-bold text-green-950 mb-6;
+}
+
+.section-subtitle {
+  @apply text-2xl text-amber-600 italic font-light;
+}
+
+/* Feature card styles */
+.feature-card {
+  @apply bg-white p-8 rounded-3xl shadow-lg hover:shadow-xl transition-all duration-300 h-full border border-gray-100;
+}
+
+/* Add the group class separately in the JSX */
+
+.feature-icon-container {
+  @apply mb-6 bg-green-50 p-4 rounded-2xl inline-block transform group-hover:scale-110 transition-transform duration-300;
+}
+
+.feature-title {
+  @apply text-2xl font-bold mb-4 text-green-950;
+}
+
+.feature-description {
+  @apply text-gray-600 leading-relaxed;
+}
+
+/* Testimonial card styles */
+.testimonial-card {
+  @apply bg-white p-8 rounded-3xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100;
+}
+
+/* Add the group class separately in the JSX */
+
+.testimonial-author {
+  @apply font-semibold text-green-950;
+}
+
+.testimonial-relation {
+  @apply text-gray-600;
+}
+
+.testimonial-content {
+  @apply text-gray-600 leading-relaxed italic;
+}
+
+/* Hero section styles */
+.hero-container {
+  @apply relative h-[90vh] flex items-center justify-center bg-green-950 text-white overflow-hidden;
+}
+
+.hero-content {
+  @apply max-w-3xl space-y-8;
+}
+
+.hero-title {
+  @apply text-6xl md:text-8xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-amber-200 to-amber-400;
+}
+
+.hero-subtitle {
+  @apply text-xl md:text-2xl leading-relaxed text-gray-100 font-light;
+}
+
+/* Button styles */
+.primary-button {
+  @apply inline-flex items-center px-8 py-4 text-lg font-medium rounded-full text-green-950 bg-amber-400 hover:bg-amber-300 transition-all duration-300 hover:transform hover:scale-105;
+}
+
+.secondary-button {
+  @apply inline-flex items-center px-8 py-4 text-lg font-medium rounded-full text-white border-2 border-white hover:bg-white hover:text-green-950 transition-all duration-300 hover:transform hover:scale-105;
+}
+
+.button-icon {
+  @apply ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1;
+}
+
+/* Prose styles for text-rich sections */
+.prose {
+  @apply text-base leading-relaxed;
+}
+
+.prose p {
+  @apply mb-4;
+}
+
+.prose h3 {
+  @apply text-xl font-semibold text-green-950 mt-6 mb-3;
+}
+
+.prose-lg {
+  @apply text-lg leading-relaxed;
+}
+
+.prose-lg p {
+  @apply mb-6;
+}
+
+.prose-lg h3 {
+  @apply text-2xl font-semibold text-green-950 mt-8 mb-4;
+}

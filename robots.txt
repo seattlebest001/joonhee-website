@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Allow: /amp/
+Allow: /*.amp.html
+Disallow: /assets/throw/
+Disallow: /.env
+Disallow: /src/utils/
+Disallow: /src/services/
+
+Sitemap: https://www.joonheeahana.com/sitemap.xml

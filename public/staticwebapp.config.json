@@ -1,0 +1,66 @@
+{
+  "routes": [
+    {
+      "route": "/robots.txt",
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "serve": "/robots.txt"
+    },
+    {
+      "route": "/sitemap.xml",
+      "headers": {
+        "content-type": "application/xml; charset=utf-8"
+      },
+      "serve": "/sitemap.xml"
+    },
+    {
+      "route": "/*",
+      "conditions": {
+        "hosts": ["joonheeahana.com"]
+      },
+      "statusCode": 301,
+      "redirect": "https://www.joonheeahana.com{pathname}",
+      "headers": {
+        "X-Canonical-URL": "https://www.joonheeahana.com{pathname}"
+      }
+    },
+    {
+      "route": "/*",
+      "serve": "/index.html",
+      "statusCode": 200
+    }
+  ],
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "statusCode": 200
+  },
+  "responseOverrides": {
+    "400": {
+      "rewrite": "/index.html",
+      "statusCode": 200
+    },
+    "401": {
+      "rewrite": "/index.html",
+      "statusCode": 200
+    },
+    "403": {
+      "rewrite": "/index.html",
+      "statusCode": 200
+    },
+    "404": {
+      "rewrite": "/index.html",
+      "statusCode": 200
+    }
+  },
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "X-XSS-Protection": "1; mode=block",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
+  },
+  "forceHttps": true,
+  "customHostNames": ["www.joonheeahana.com", "joonheeahana.com"]
+}
